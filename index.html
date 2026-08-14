@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Câmera Bambu Lab</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        h1 {
+            color: #00ff88;
+            margin-bottom: 20px;
+        }
+        .video-container {
+            background-color: #1e1e1e;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+            max-width: 100%;
+            width: 640px;
+        }
+        img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+        }
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 640px;
+        }
+        input {
+            flex-grow: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            background-color: #2a2a2a;
+            color: white;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background-color: #00ff88;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #00cc6a;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Monitor Bambu Lab</h1>
+    
+    <div class="video-container">
+        <!-- A imagem abaixo receberá o stream de vídeo -->
+        <img id="camera-stream" src="" alt="Câmera desligada ou aguardando conexão..." onerror="this.alt='Erro ao conectar com a câmera. Verifique o link.'">
+    </div>
+
+    <div class="controls">
+        <input type="text" id="ngrok-url" placeholder="Cole aqui o seu link do ngrok (ex: https://1234.ngrok.app)">
+        <button onclick="conectar()">Conectar</button>
+    </div>
+
+    <script>
+        function conectar() {
+            let url = document.getElementById('ngrok-url').value;
+            // Remove barras no final se houver
+            if(url.endsWith('/')) {
+                url = url.slice(0, -1);
+            }
+            if(url) {
+                // Atualiza a fonte da imagem para a rota de vídeo
+                document.getElementById('camera-stream').src = url + '/video_feed';
+            } else {
+                alert("Por favor, insira o link do ngrok!");
+            }
+        }
+    </script>
+</body>
+</html>
