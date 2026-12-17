@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1118">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6d5vZ2Ms28qUslNE5vhuJFEZ5vmRyLbgQzv1l2z0bRg='; connect-src wss://broker.emqx.io:8084; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Camada · A1 mini</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230e1922'/%3E%3Cpath d='M5 11l11-6 11 6-11 6zM5 16l11 6 11-6M5 21l11 6 11-6' fill='none' stroke='%2372f2ce' stroke-width='2.2'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--base:#0b1118;--fg:#f2f6f9;--muted:#a6b6c5;--mint:#74efca;--rule:#273542;--card:#121d27;--faint:#8299ae;--hot:#ffca80}
+body{margin:0;min-height:100vh;min-height:100svh;font:15px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--base);color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:transparent;font-weight:600;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;touch-action:manipulation}
+button:hover{filter:brightness(1.13)}button:active{transform:scale(.985)}
+:focus-visible{outline:3px solid #88dcff;outline-offset:4px}
+svg.i{display:block;height:20px;width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+header,footer,.row,.stamp{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{width:min(964px,100%);margin:auto;padding:0 32px max(20px,env(safe-area-inset-bottom))}
+header{height:94px;margin-bottom:clamp(20px,7vh,90px);border-bottom:1px solid #22303c}
+.logo{display:flex;gap:10px;font-weight:710;font-size:23px;letter-spacing:-.047em;align-items:center}
+.brand{color:var(--mint);width:34px;height:34px}
+.outline,.icon{border-radius:13px;border:1px solid #31414e;background:#16212c;padding:0 15px;font-size:14px}
+.icon{width:44px;min-width:44px;padding:0;border-radius:50%;color:#cbdae6}
+.outline:hover,.icon:hover{background:#213340}
+main{display:grid;grid-template-columns:1fr 1.04fr;gap:24px;align-items:stretch}
+.hero,.panel{border-radius:26px;border:1px solid var(--rule);background:var(--card);min-width:0;position:relative}
+.hero{isolation:isolate;display:flex;flex-direction:column;align-items:stretch;padding:29px;overflow:hidden;background:radial-gradient(ellipse 87% 78% at 48% 58%,#1b4148 1%,#132935 45%,#101b26 85%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#92e6d542 .85px,transparent 1px) center/17px 17px;mask-image:linear-gradient(transparent 3%,#0009 38%,#0008 78%,transparent 97%);-webkit-mask-image:linear-gradient(transparent 3%,#0009 38%,#0008 78%,transparent 97%)}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--muted);font-weight:680}
+h1,h2,p{margin:0}h1{font-size:32px;margin-top:1px;line-height:1.1;letter-spacing:-.04em}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;line-height:20px;letter-spacing:0;font-weight:600;padding:4px 10px;border-radius:50px;background:#253645;color:#c0cedb;max-width:65%;text-align:center}
+.tag:before{content:"";background:currentColor;width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.tag.good{background:#143c35;color:var(--mint)}.tag.wait{background:#3e3225;color:var(--hot)}.tag.demo{background:#302955;color:#cec6ff}
+.scene{flex:auto;display:grid;place-items:center;position:relative;margin:18px 0}
+.scene:before{content:"";position:absolute;height:0;width:82%;padding-top:82%;border:1px solid #76f3d429;border-radius:100%;box-shadow:0 0 0 28px #76f3d405,0 0 0 29px #76f3d412;z-index:-1}
+.scene>svg{display:block;width:100%;height:auto;max-height:302px;filter:drop-shadow(0 16px 18px #03080955)}
+.sub{display:flex;align-items:center;gap:7px;color:#aec4d5;font-size:13px;line-height:1.35}
+.sub .i{height:17px;width:17px;color:var(--mint)}
+.panel{display:flex;flex-direction:column;justify-content:center;padding:32px}
+h2{font-weight:670;font-size:27px;line-height:1.12;letter-spacing:-.038em}
+p{color:var(--muted);margin-top:12px}b,strong{font-weight:640;color:#eff6fc}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.field{margin-top:24px;position:relative}
+input[type=password],input[type=text]{display:block;width:100%;height:52px;padding:0 46px 0 14px;border-radius:13px;border:1px solid #405160;background:#0c151e;font-size:16px}
+input::placeholder{color:#8499ad;font-size:14px}input:focus{border-color:var(--mint);outline:1px solid var(--mint)}
+#reveal{position:absolute;right:1px;bottom:2px;height:48px;width:42px;color:#a9becf}
+.primary{background:var(--mint);font-size:16px;color:#072720;width:100%;border-radius:13px;height:51px;margin:16px 0 2px}
+.soft{color:#cbd9e5;font-size:14px}#demo{width:100%;margin:6px 0 0}
+#alert,.caution{color:var(--hot);font-size:14px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 14px}
+.metric{min-width:0}
+.metric span{color:#9eb3c5;display:flex;align-items:center;gap:6px;font-size:13px}
+.metric .i{color:var(--mint);width:16px;height:16px}
+.metric strong{display:block;font-size:22px;font-weight:620;margin-top:4px;letter-spacing:-.03em}
+#num{font-size:47px;letter-spacing:-.068em;line-height:1.06;font-weight:640;color:var(--mint)}
+#status{font-size:23px}
+.track{height:9px;border-radius:20px;overflow:hidden;background:#263745;margin:16px 0 0}
+#fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#24b6ac,var(--mint));transition:width .55s ease}
+#layerline,.stamp{margin-top:10px;line-height:1.4;font-size:13px;color:var(--muted)}
+#layerline b{font-size:14px}
+.stamp{border-top:1px solid var(--rule);margin-top:18px;padding-top:11px;line-height:1.5}
+#actions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+#actions button{flex:1 1 auto}
+#demoNote{background:#282541;color:#ded7ff;padding:10px 13px;border-radius:12px;font-size:13px;margin:0 0 18px}
+#message{font-size:14px}
+#privacy{margin-top:11px;display:flex;gap:7px;align-items:center;font-size:13px;color:#c4d0dd}
+input[type=checkbox]{height:18px;width:18px;flex:none;accent-color:var(--mint)}
+footer{font-size:13px;color:#94a8bb;margin-top:20px;flex-wrap:wrap}
+footer .soft{color:var(--muted);font-size:13px}footer .sub{color:inherit}
+dialog{width:min(415px,91vw);padding:26px;border-radius:22px;background:#121e2a;color:var(--fg);border:1px solid #344757;max-height:87vh;line-height:1.5}
+dialog::backdrop{background:#02080fc9}
+dialog h2{font-size:23px}dialog p{font-size:14px}dialog button{width:100%}dialog .outline{margin-top:10px}
+@media(max-width:780px){
+.wrap{width:min(510px,100%);padding:0 16px max(12px,env(safe-area-inset-bottom))}header{height:69px;margin-bottom:15px}
+.logo{font-size:21px}.brand{width:29px;height:29px}
+main{display:flex;flex-direction:column;gap:13px}.hero,.panel{border-radius:21px}
+.hero{padding:18px 20px}.scene{position:absolute;right:4px;top:3%;width:52%;height:94%;margin:0}.scene>svg{height:100%;max-height:185px}.scene:before{width:83%}
+.hero .row{display:block}.hero h1{font-size:27px;margin-top:3px}.tag{margin-top:12px;font-size:11.8px;max-width:51%;padding:3px 9px}.hero .sub{margin-top:23px;font-size:12px}
+.panel{padding:22px}h2{font-size:24px}.field{margin-top:17px}.metrics{margin:18px 0 10px}.metric strong{font-size:21px}
+footer{margin:6px 3px;gap:4px}footer .sub,footer .soft{font-size:12px}
+}
+@media(max-width:355px){.panel{padding:16px}.hero{padding:15px}.hero .sub{font-size:11px}.tag{font-size:11px}#num{font-size:39px}.scene{right:-1%}.hero .sub svg{display:none}#status{font-size:20px}footer{justify-content:center}footer .sub{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@supports not (aspect-ratio:1){
+.logo .brand,button>.i,.sub>.i,.metric .i,.tag:before{margin-right:7px}
+main>.panel{margin-left:20px}
+@media(max-width:780px){main>.panel{margin:14px 0 0}}
+#actions button+button{margin-left:8px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.7 2.5c-1.3.8-1.7 1.25-1.7 2.5M12 17h.01"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2M10 5h4"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="end" viewBox="0 0 24 24"><path d="M5 21V4q4-3 8 0t7 0v11q-3 3-7 0t-8 0"/></symbol>
+<symbol id="heat" viewBox="0 0 24 24"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Zm3-5v8"/></symbol>
+<symbol id="plate" viewBox="0 0 24 24"><path d="m2 16 10 5 10-5-10-5-10 5ZM7 10c-2-3 2-4 0-7m5 5c-2-3 2-4 0-7m5 7c-2-3 2-4 0-7"/></symbol>
+<symbol id="secure" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V8a5 5 0 0 1 10 0v2M12 15v2"/></symbol>
+<symbol id="antenna" viewBox="0 0 24 24"><path d="M2 9Q12 0 22 9M5 12Q12 5 19 12M8 15Q12 10 16 15"/><circle cx="12" cy="18" r="1"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+<div class="logo"><svg viewBox="0 0 32 32" class="brand" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1" aria-hidden="true"><path d="M3 10l13-7 13 7-13 7z" fill="#74efca" stroke="none"/><path d="M3 16l13 7 13-7M3 22l13 7 13-7"/></svg>Camada</div>
+<button type="button" id="how" class="icon" aria-label="Ajuda e privacidade"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#help"/></svg></button>
+</header>
+<main>
+<section class="hero" aria-labelledby="printer">
+<div class="row"><div><div class="eyebrow">Bambu Lab</div><h1 id="printer">A1 mini</h1></div>
+<div class="tag" id="badge" role="status">Sem vínculo</div></div>
+<div class="scene"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 288" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="miniW" x2=".85" y2=".75">
+<stop stop-color="#fff"/><stop offset=".55" stop-color="#e4eff4"/><stop offset="1" stop-color="#a9bdc9"/></linearGradient>
+<linearGradient id="miniS">
+<stop stop-color="#839aa8"/><stop offset=".4" stop-color="#627888"/><stop offset=".9" stop-color="#304b60"/><stop offset="1" stop-color="#65939d"/></linearGradient>
+<linearGradient id="miniD" x2=".2" y2="1">
+<stop stop-color="#445764"/><stop offset=".6" stop-color="#233643"/><stop offset="1" stop-color="#0e1823"/></linearGradient>
+<linearGradient id="miniC">
+<stop stop-color="#579391"/><stop offset=".2" stop-color="#effeff"/><stop offset=".5" stop-color="#847f86"/><stop offset="1" stop-color="#253b47"/></linearGradient>
+<linearGradient id="miniM">
+<stop stop-color="#47deba"/><stop offset=".32" stop-color="#91ffde"/><stop offset=".64" stop-color="#21d6a4"/><stop offset=".88" stop-color="#04a38a"/><stop offset="1" stop-color="#51f6c3"/></linearGradient>
+<radialGradient id="miniA">
+<stop stop-color="#00f8be" stop-opacity=".63"/><stop offset="1" stop-color="#00e1af" stop-opacity="0"/></radialGradient>
+<radialGradient id="miniN">
+<stop stop-color="#061019"/><stop offset=".69" stop-color="#01050a" stop-opacity=".64"/><stop offset="1" stop-color="#031920" stop-opacity="0"/></radialGradient>
+<pattern id="miniG" width="4" height="4" patternUnits="userSpaceOnUse">
+<path fill="#c1dfed" opacity=".33" d="M0 0h1v1H0zM2 2h1v1H2z"/></pattern>
+<pattern id="miniH" width="4" height="4" patternUnits="userSpaceOnUse">
+<path d="M0 1h4M0 3h4" stroke="#244352" stroke-width="1"/></pattern>
+</defs>
+<ellipse fill="url(#miniN)" cx="162" cy="245" rx="154" ry="41"/>
+<ellipse fill="url(#miniA)" opacity=".44" cx="195" cy="237" rx="124" ry="37"/>
+<!-- Base -->
+<path fill="#030c16" d="m87 226 55 7v32l-6 3-44-7-5-5zm133 20 38-7v19l-9 5-29-3z"/>
+<path fill="url(#miniS)" d="m108 202 118-46 58 10q11 2 11 12v35q0 10-8 15l-42 29-154-24Z"/>
+<path fill="url(#miniW)" d="m113 185 104-31 72 14-41 50-96 21-60-9Z"/>
+<path fill="url(#miniD)" d="m133 209 88 11 29-15 2 48-113-14Z"/>
+<path fill="url(#miniS)" d="m145 238 88-54v20l-61 40q-14 10-31 16Z"/>
+<path fill="url(#miniW)" d="m83 232 66 9v13q0 10-8 9l-48-7q-10-2-10-11Z"/>
+<path fill="#1f3443" d="m82 232 66 10v6l-66-10Z"/>
+<path fill="url(#miniD)" d="m76 229 68 10 68-56-53-7z"/>
+<path fill="#b8d1d8" d="m76 229 15 2 66-58-10-4zM130 237l15 2 63-57-12-4Z"/>
+<path fill="#364955" d="m78 228 60 9 9-7-4-5-49-2z"/>
+<path fill="#ecf9fb" d="m80 228 58 9-2 1-58-9Z"/>
+<path fill="url(#miniW)" d="m199 210 55 6v31q0 13-8 12l-40-6q-9-1-9-12Z"/>
+<path fill="url(#miniD)" d="m268 234 24-17v-14l-24 16Z"/>
+<!-- Feed and column -->
+<path stroke="#2e4959" stroke-width="5" d="M271 33q20 0 17 31l-9 99"/>
+<path fill="#a5bbc7" d="m242 181 33-14 11 6-20 26-28-6Z"/>
+<path fill="url(#miniS)" d="m250 38 22-12q7-1 7 8v150q0 11-6 15l-16 11Z"/>
+<path fill="url(#miniW)" d="m226 39q0-7 8-6l20 3q11 2 11 12v151q0 13-10 11l-22-4q-7-1-7-9Z"/>
+<path fill="#f0fcff" d="m228 34 15-11q3-2 8-1l20 3q7 1 5 5l-13 12q-3-5-9-6Z"/>
+<path fill="#172d39" d="m237 35 15-11 14 2-15 11z"/>
+<path fill="#324957" d="m233 35 21 3v161l-21-3Z"/>
+<path fill="url(#miniC)" d="M235 35h5v161h-5zM246 37h6v161h-6z"/>
+<path fill="url(#miniH)" d="M245 36h8v162h-8z"/>
+<path stroke="#dcfff7" d="m263 42-1 153M278 37v137" opacity=".67"/>
+<path fill="#243747" d="m263 97 13-10v34l-13 10z"/>
+<path fill="#102431" opacity=".25" d="m227 122 37 6-2 13-35 11Z"/>
+<!-- Print plate -->
+<path fill="#09161e" d="m42 203 152 23 58-45v7l-56 44-154-24Z"/>
+<path fill="#bc9667" d="m39 201 64-48 150 24v4l-59 47-63-10-6 4-30-5-1-5-55-8Z"/>
+<path fill="url(#miniD)" stroke="#c5e2e8" d="m39 201 64-48 150 24-60 47-62-10-6 4-30-5-1-5Z"/>
+<path fill="url(#miniG)" d="m41 201 63-47 148 23-60 47Z"/>
+<path stroke="#7b8f9b" opacity=".5" d="m53 198 54-40 134 21-52 40Z"/>
+<path stroke="#bdfff2" stroke-width="1.2" d="m42 201 51 7m38 6 62 10 58-46"/>
+<ellipse fill="url(#miniA)" cx="147" cy="192" rx="76" ry="21"/>
+<ellipse fill="url(#miniN)" cx="160" cy="194" rx="43" ry="11"/>
+<!-- Vase -->
+<path fill="url(#miniM)" d="M134 153q6 9-6 19-10 8 0 21 19 9 38 0 9-12-1-21-11-8-5-19Z"/>
+<g stroke="#057964" stroke-width="2" opacity=".55">
+<path d="M144 155c-1 15-28 23-14 39M151 155c1 15-29 21-13 42M158 155c3 14-27 22-11 42M159 163c4 13-16 20-2 33M163 171c7 11-7 12 1 22"/>
+</g>
+<path stroke="#c5fff0" d="M139 155c2 15-21 17-12 34m27-32c0 14-29 23-13 38m20-29c1 11-13 17-2 26" opacity=".75"/>
+<ellipse fill="#0a907d" stroke="#9bffdc" stroke-width="2" cx="147" cy="153" rx="12" ry="3"/>
+<!-- Screen -->
+<path fill="url(#miniS)" d="M194 212q0-4 6-5l11-4 49 8q8 2 7 10l-4 18q-2 9-14 9l-52-7Z"/>
+<path fill="url(#miniW)" d="M196 211q2-5 8-4l49 7q7 1 5 8l-5 21q-1 6-9 5l-49-8q-6-1-5-7Z"/>
+<g transform="matrix(1 .15 -.23 1 201 211)">
+<rect fill="#0b1e29" width="51" height="24" rx="2"/>
+<circle cx="11" cy="12" r="6" stroke="#1a5765" stroke-width="2.6"/>
+<path stroke="#55ebbc" stroke-width="2.6" d="M11 6a6 6 0 1 1-6 6"/>
+<path stroke="#e5f4fa" stroke-width="2" d="M23 7h13m2 0h4"/>
+<path stroke="#459dac" stroke-width="2" d="M23 12h20m-20 5h15"/>
+</g>
+<!-- Arm -->
+<path fill="url(#miniS)" d="M38 74l15-11 204 29 13 11v20l-11 11-217-33Z"/>
+<path fill="url(#miniD)" d="m38 74 220 32v27L38 101Z"/>
+<path stroke="#cce6ef" stroke-width="2" d="m41 74 214 31"/>
+<path fill="#9ab0c0" d="m41 80 208 30v8L41 87Z"/>
+<path stroke="#f0ffff" d="m45 81 198 29"/>
+<path stroke="#304458" stroke-width="2.4" stroke-linecap="round" stroke-dasharray=".1 17" d="m49 85 200 29"/>
+<path stroke="#07121b" stroke-width="4" d="m41 94 208 30"/>
+<path fill="url(#miniW)" d="M32 77q0-5 6-5l15 2v30l-15-2q-6-1-6-7z"/>
+<circle fill="#a5b9c1" cx="39" cy="82" r="2"/><circle fill="#bbcbd2" cx="39" cy="94" r="2"/>
+<path fill="#e8fbff" d="M34 73 48 62l17 2-12 10Z"/>
+<path fill="url(#miniS)" d="m211 98 16-12 27 4q10 1 10 9v25l-13 12-41-10Z"/>
+<path fill="url(#miniW)" d="m207 101q0-7 8-6l29 5q10 1 10 10v18q0 10-8 9l-33-5q-6-1-6-9Z"/>
+<path d="m230 113 13 2m-13 2 13 2m-13 2 13 2" stroke="#92a4ad" stroke-width="1.5"/>
+<path fill="#20303d" d="m213 100 6 1v27l-6-1Z"/>
+<path fill="#f3fafc" d="m212 95 14-10 29 4-9 11Z"/>
+<!-- Bowden tubes -->
+<g stroke-linecap="round">
+<path stroke="#537589" stroke-width="7" d="M138 72C124-9 206 2 239 83"/>
+<path stroke="#b3d1de" stroke-width="1.5" d="M136 70C122-11 205 3 236 79"/>
+<path stroke="#43c6aa" stroke-width="3" d="M149 69C147-2 222 1 268 61"/>
+<path stroke="#abc1cc" stroke-width="3" d="M154 74C150-9 235 7 271 57"/>
+<path stroke="#7295a9" stroke-width="3" d="M158 76C156-3 241 7 274 54"/>
+<path stroke="#142c3d" stroke-width="5" d="m168 24 7 6M208 16l-1 6"/>
+<path d="M261 58l13-10 6 9v10l-13 9-6-10z" fill="url(#miniD)" stroke="#577783"/>
+<path stroke="#232f39" stroke-width="2" d="m263 59 11-8"/>
+<path stroke="#a8bfd3" d="m268 67 9-6"/>
+</g>
+<!-- Toolhead -->
+<path fill="url(#miniN)" d="m121 84 39-17 26 10-5 68-60-2Z"/>
+<path fill="url(#miniC)" d="m137 130 21 2-1 13-9 6h-3l-8-8Z"/>
+<path stroke="#94ffe2" stroke-width="2" d="M147 151v3"/>
+<path fill="#142632" d="m134 62 26 4v16l-26-3Z"/>
+<path fill="url(#miniS)" d="M116 76l16-12 36 5q12 2 12 12v45q0 11-16 17l-48-9Z"/>
+<path fill="url(#miniW)" stroke="#e0f2f6" d="M112 83q0-9 8-8l39 6q10 2 10 12v42q0 10-9 9l-39-6q-9-1-9-13Z"/>
+<path fill="#f6feff" d="m115 76 13-11 39 5q7 1 10 5l-10 10q-2-4-11-5Z"/>
+<path fill="#203645" d="m129 70 9-9 20 3q6 1 5 6l-5 6Z"/>
+<path stroke="#72ffcc" stroke-width="2.5" d="m122 85 14 2"/>
+<path stroke="#52697c" d="m147 87 11 2m-11 1 11 2"/>
+<g transform="matrix(1 .15 0 1 140 115)">
+<circle r="22" fill="#74929c"/>
+<circle r="21" fill="#101923" stroke="#eefafc"/>
+<circle r="16" fill="#071119" stroke="#52697b"/>
+<path stroke="#4e6171" stroke-width="2" d="M0-16Q10-13 0 0M16 0Q13 10 0 0M0 16Q-10 13 0 0M-16 0Q-13-10 0 0"/>
+<circle r="11" stroke="#607281"/>
+<circle r="6" fill="url(#miniD)" stroke="#617282"/>
+<circle r="3" fill="#202c39"/>
+</g>
+<path stroke="#2f505e" stroke-width="2" d="m172 100 5-4m-5 9 5-4m-5 9 5-4m-5 9 5-4"/>
+</svg>
+</div>
+<div class="sub"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#antenna"/></svg><span>Raspberry Pi 3</span></div>
+</section>
+<section class="panel">
+<div id="pair">
+<h2>Conectar celular</h2>
+<p>No Dell, abra o <b>BAT 75</b> e toque em <b>Ativar e mostrar QR</b>. Leia o QR com a câmera do celular ou digite a chave abaixo.</p>
+<form id="signin" autocomplete="off">
+<div class="field"><label for="secret">Chave do painel</label>
+<input type="password" id="secret" inputmode="text" placeholder="26 caracteres do BAT 75" maxlength="48" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="alert" required>
+<button type="button" id="reveal" aria-label="Mostrar chave" aria-pressed="false"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#eye"/></svg></button></div>
+<p id="alert" role="alert" hidden></p>
+<button class="primary" type="submit"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#phone"/></svg> Acompanhar impressão</button>
+</form>
+<button class="soft" id="demo">Ver demonstração <span aria-hidden="true">→</span></button>
+</div>
+<div id="dash" hidden>
+<div id="demoNote" hidden>Dados de exemplo. Sem ligação com a impressora.</div>
+<div class="row"><h2 id="status" role="status">Conectando</h2><span id="num"></span></div>
+<div id="live" hidden>
+<div class="track" role="progressbar" aria-label="Progresso" id="track" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+<div class="row" id="layerline">Camada<b id="layer">—</b></div>
+<div class="metrics">
+<div class="metric"><span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#time"/></svg> Tempo restante</span><strong id="remaining">—</strong></div>
+<div class="metric"><span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#end"/></svg> Término estimado</span><strong id="finish">—</strong></div>
+<div class="metric"><span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#heat"/></svg> Bico</span><strong id="nozzle">—</strong></div>
+<div class="metric"><span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#plate"/></svg> Mesa</span><strong id="bed">—</strong></div>
+</div></div>
+<p id="message" aria-live="polite"></p>
+<div class="stamp" id="stamp"><span>Última leitura</span><b id="age">—</b></div>
+<label id="privacy" hidden><input id="remember" type="checkbox">Lembrar neste navegador</label>
+<p class="caution" id="note" hidden></p>
+<div id="actions">
+<button id="retry" class="outline">Reconectar</button>
+<button id="exit" class="outline">Desconectar</button>
+</div>
+</div>
+<noscript>Ative o JavaScript para receber as leituras do Raspberry.</noscript>
+</section>
+</main>
+<footer><span class="sub"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><use href="#secure"/></svg> Somente leitura</span><button class="soft" id="privacyInfo">Como funciona?</button></footer>
+</div>
+<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle">Seu painel de impressão</h2>
+<p>O BAT 75 ativa o envio no Raspberry. O BAT 74 continua lendo a impressora. Deixe o Raspberry e a internet ligados. Você pode fechar o Dell.</p>
+<p>O celular recebe o progresso a cada 12 segundos. Os horários seguem Brasília. Se a leitura parar, confira <b>Verificar</b> no BAT 75.</p>
+<p>O serviço público de testes da EMQX transporta as mensagens criptografadas e pode ficar indisponível. Ele vê conexões e horários. A página não envia comandos à impressora.</p>
+<p><b>Guarde o QR e a chave em segredo.</b> Para revogar o acesso, use <b>Trocar chave</b> no BAT 75. Use “Lembrar” só em aparelho pessoal. O navegador compartilha o armazenamento com outras páginas deste domínio.</p>
+<button class="primary" id="got">Entendi</button>
+</dialog>
+<dialog id="ask"><h2 id="question"></h2><p id="explain"></p><button class="primary" id="yes">Continuar</button><button class="outline" id="no">Cancelar</button></dialog>
+<script>(() => {
+  'use strict';
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  function normalize(text) {
+    if (typeof text !== 'string' || text.length > 128) return '';
+    const s = text.replace(/[ -]/g, '');
+    // A 128-bit key has two zero padding bits in its final base32 digit.
+    return /^[a-zA-Z2-7]{25}[AEIMQUY4aeimquy]$/.test(s) ? s.toUpperCase() : '';
+  }
+
+  function decode(s) {
+    const bytes = new Uint8Array(16);
+    let buf = 0, bits = 0, i = 0;
+    for (const digit of s) {
+      buf = (buf << 5) | alphabet.indexOf(digit);
+      bits += 5;
+      if (bits >= 8) {
+        bits -= 8;
+        bytes[i++] = buf >>> bits;
+      }
+    }
+    return bytes;
+  }
+
+  const hex = bytes => Array.from(bytes, n => n.toString(16).padStart(2, '0')).join('');
+  const endpoint = 'wss://broker.emqx.io:8084/mqtt';
+
+  async function derive(text) {
+    const norm = normalize(text);
+    if (!norm) throw new TypeError('invalid');
+    const raw = decode(norm);
+    try {
+      const digest = await window.crypto.subtle.digest('SHA-256',
+        Uint8Array.of(...new TextEncoder().encode('mini-topic-v1'), ...raw));
+      const key = await window.crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+      return {topic:'m1/' + hex(new Uint8Array(digest)), key};
+    } finally { raw.fill(0); }
+  }
+
+  function valid(saved) {
+    const k = saved?.key;
+    return typeof saved?.topic === 'string' && /^m1\/[a-f0-9]{64}$/.test(saved.topic) &&
+      typeof window.CryptoKey === 'function' && k instanceof window.CryptoKey &&
+      k.type === 'secret' && k.extractable === false && k.algorithm.name === 'AES-GCM' &&
+      k.algorithm.length === 128 && k.usages.length === 1 && k.usages[0] === 'decrypt';
+  }
+
+  function start(input, state, data) {
+    let stopped = false, active = null, retry = 0, attempt = 0, last = 0;
+    let key, topic;
+    const doc = window.document;
+    const live = s => !stopped && active === s;
+    function release() {
+      clearTimeout(retry);
+      retry = 0;
+      const s = active;
+      active = null;
+      if (!s) return;
+      clearInterval(s.timer);
+      const ws = s.ws;
+      if (ws) {
+        ws.onopen = ws.onmessage = ws.onerror = ws.onclose = null;
+        try { ws.close(); } catch (_) {}
+      }
+    }
+    function drop(s) {
+      if (!live(s)) return;
+      release();
+      const delay = Math.min(30000, 1200 * 2 ** Math.min(attempt++, 5));
+      retry = setTimeout(connect, delay * (0.8 + Math.random() * 0.4));
+      state('network');
+    }
+
+    async function accept(s, bytes) {
+      // Only the exact local channel can supply a reading. The relay is untrusted.
+      if (bytes.length !== topic.length + 2 + 348 || bytes[0] !== 0 ||
+          bytes[1] !== topic.length || !topic.every((n,i) => n === bytes[i+2])) return;
+      if (s.pending >= 4) return;
+      const body = bytes.subarray(topic.length + 2);
+      s.pending++;
+      let result;
+      try {
+        const plain = await window.crypto.subtle.decrypt({
+          name: 'AES-GCM', iv: body.subarray(0,12), additionalData: topic, tagLength: 128
+        }, key, body.subarray(12));
+        result = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(plain));
+      } catch (_) {
+        if (live(s) && Date.now() >= s.nextError) {
+          s.nextError = Date.now() + 15000;
+          state('invalid');
+        }
+        return;
+      } finally { s.pending--; }
+      if (!live(s) || result?.v !== 1 || !Number.isSafeInteger(result.ts) ||
+          result.ts <= last || !(result.data === null ||
+            (typeof result.data === 'object' && !Array.isArray(result.data)))) return;
+      const age = Date.now()/1000 - result.ts;
+      if (age < -20 || age > 90) return;
+      last = result.ts;
+      attempt = 0;
+      data(result);
+    }
+
+    function packet(s, type, bytes) {
+      if (s.step === 0 && type === 0x20 && bytes.length === 2 && !bytes[0] && !bytes[1]) {
+        // Packet id 1, one exact topic, QoS 0. Never publish.
+        s.step = 1;
+        s.ws.send(Uint8Array.of(0x82, topic.length + 5, 0, 1, 0, topic.length, ...topic, 0));
+      } else if (s.step === 1 && type === 0x90 && bytes.length === 3 &&
+                 bytes[0] === 0 && bytes[1] === 1 && bytes[2] === 0) {
+        s.step = 2;
+        s.nextPing = Date.now() + 18000;
+        state('waiting');
+      } else if (s.step >= 1 && (type & 0xf0) === 0x30) {
+        // Ignore retained, wrong QoS, DUP and any pre-SUBACK reports.
+        if (s.step === 2 && type === 0x30) accept(s, bytes);
+      } else if (s.step === 2 && type === 0xd0 && bytes.length === 0) {
+        s.pingDeadline = 0;
+      } else drop(s);
+    }
+
+    function receive(s, buffer) {
+      if (!live(s)) return;
+      if (!(buffer instanceof ArrayBuffer) || buffer.byteLength > 16384) return drop(s);
+      // MQTT packets can cross WebSocket messages or be delivered together.
+      const b = new Uint8Array(s.tail.length + buffer.byteLength);
+      b.set(s.tail);
+      b.set(new Uint8Array(buffer), s.tail.length);
+      let offset = 0;
+      while (offset + 2 <= b.length && live(s)) {
+        let n = b[offset + 1], pos = offset + 2;
+        if (n >= 128) {
+          if (pos === b.length) break;
+          const hi = b[pos++];
+          if (!hi || hi >= 128) return drop(s);
+          n = (n & 127) + hi * 128;
+        }
+        if (n > 1024) return drop(s);
+        if (pos + n > b.length) break;
+        packet(s, b[offset], b.subarray(pos, pos+n));
+        offset = pos + n;
+      }
+      s.tail = b.slice(offset);
+    }
+
+    function tick(s) {
+      if (!live(s)) return;
+      const now = Date.now();
+      if (s.step !== 2) {
+        if (now > s.deadline) drop(s);
+      } else if (s.pingDeadline) {
+        if (now > s.pingDeadline) drop(s);
+      } else if (now >= s.nextPing) {
+        if (now > s.nextPing + 20000) return drop(s);
+        s.nextPing = now + 18000;
+        s.pingDeadline = now + 11000;
+        try { s.ws.send(Uint8Array.of(0xc0,0)); } catch (_) { drop(s); }
+      }
+    }
+
+    function connect() {
+      clearTimeout(retry);
+      retry = 0;
+      if (stopped || !key || active || doc?.hidden) return;
+      const s = active = {step:0, pending:0, nextError:0,
+        tail:new Uint8Array(0), deadline:Date.now()+16000};
+      state('connecting');
+      if (!live(s)) return;
+      try {
+        const ws = s.ws = new window.WebSocket(endpoint, 'mqtt');
+        ws.binaryType = 'arraybuffer';
+        s.timer = setInterval(() => tick(s), 2000);
+        ws.onopen = () => {
+          if (!live(s)) return;
+          try {
+            const id = new TextEncoder().encode('m'+hex(window.crypto.getRandomValues(new Uint8Array(10))));
+            // MQTT 3.1.1, clean session, keepalive 35 s. No credentials or will.
+            ws.send(Uint8Array.of(0x10, 12+id.length, 0,4,77,81,84,84, 4,2,0,35, 0,id.length,...id));
+          } catch (_) { drop(s); }
+        };
+        ws.onmessage = event => {
+          try { receive(s, event.data); } catch (_) { drop(s); }
+        };
+        ws.onerror = ws.onclose = () => drop(s);
+      } catch (_) { drop(s); }
+    }
+
+    function resume() {
+      if (doc?.hidden) release();
+      else if (active) tick(active);
+      else connect();
+    }
+    async function init() {
+      if (window.isSecureContext === false || !window.crypto?.subtle || !window.WebSocket)
+        return state('unsupported');
+      try {
+        if (typeof input === 'string' && !normalize(input)) return state('invalid');
+        const pair = typeof input === 'string' ? await derive(input) : input;
+        if (stopped) return;
+        if (!valid(pair)) return state('invalid');
+        topic = new TextEncoder().encode(pair.topic);
+        key = pair.key;
+      } catch (_) {
+        if (!stopped) state('unsupported');
+        return;
+      } finally { input = null; }
+      if (stopped) return;
+      doc?.addEventListener('visibilitychange', resume);
+      for (const ev of ['online','focus','pageshow']) window.addEventListener(ev, resume);
+      window.addEventListener('pagehide', release);
+      connect();
+    }
+    Promise.resolve().then(() => { if (!stopped) init(); });
+    return () => {
+      stopped = true;
+      release();
+      doc?.removeEventListener('visibilitychange', resume);
+      for (const ev of ['online','focus','pageshow']) window.removeEventListener(ev, resume);
+      window.removeEventListener('pagehide', release);
+      key = topic = null;
+    };
+  }
+  window.MiniFeed = Object.freeze({normalize, derive, start});
+})();
+
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), show=(id,on)=>$(id).hidden=!on;
+const text=(id,s)=>{if($(id).textContent!==s) $(id).textContent=s;};
+function notice(id,s){text(id,s);show(id,!!s);}
+const N='—', feed=window.MiniFeed;
+const valid=(v,max)=>Number.isFinite(v)&&v>=0&&v<=max;
+const num=(v,max)=>Number.isInteger(v)&&valid(v,max);
+const stamp=()=>Math.floor(Date.now()/1000);
+const fmt=opts=>new Intl.DateTimeFormat('pt-BR',{...opts,timeZone:'America/Sao_Paulo'});
+const hh=fmt({hour:'2-digit',minute:'2-digit',hourCycle:'h23'}), dd=fmt({day:'2-digit',month:'2-digit'});
+function end(ms){
+   const time=hh.format(ms);
+   return dd.format(ms)===dd.format(Date.now())?time:dd.format(ms)+' · '+time;
+}
+const duration=m=>m===0?'< 1 min':[(m>=60?Math.floor(m/60)+' h':''),(m%60?m%60+' min':'')].filter(Boolean).join(' ');
+const temp=(v,max)=>valid(v,max)?Math.round(v)+' °C':N;
+const words={running:'Imprimindo',preparing:'Preparando',paused:'Pausada',finished:'Concluída',failed:'Falha na impressão',idle:'Em espera',unknown:'Leitura parcial'};
+let saved=null, pair=null, last=null, stop=()=>{}, demo=false, since=0, state='', generation=0, working=false;
+const on=(id,fn)=>$(id).addEventListener('click',fn);
+function local(action,value){
+  return new Promise((resolve,reject)=>{
+    const open=indexedDB.open('camada-mini-v1',1);
+    open.onupgradeneeded=()=>open.result.createObjectStore('devices');
+    open.onblocked=open.onerror=()=>reject();
+    open.onsuccess=()=>{
+      const db=open.result;
+      try{
+        const tx=db.transaction('devices',action==='get'?'readonly':'readwrite'),store=tx.objectStore('devices');
+        const req=action==='get'?store.get('paired'):action==='forget'?store.delete('paired'):store.put(value,'paired');
+        tx.oncomplete=()=>{db.close();resolve(req.result);};
+        tx.onerror=tx.onabort=()=>{db.close();reject();};
+      }catch(e){db.close();reject(e);}
+    };
+  });
+}
+function ask(title,body,verb){
+  if($('ask').open)return Promise.resolve(false);
+  text('question',title);text('explain',body);text('yes',verb);
+  return new Promise(resolve=>{
+    $('ask').returnValue='';$('ask').onclose=()=>resolve($('ask').returnValue==='ok');
+    $('ask').showModal();
+  });
+}
+on('no',()=>$('ask').close('cancel'));on('yes',()=>$('ask').close('ok'));
+for(const id of ['how','privacyInfo'])on(id,()=>$('guide').showModal());
+on('got',()=>$('guide').close());
+function badge(word,kind=''){text('badge',word);$('badge').className='tag '+kind;}
+function paint(){
+  if(!pair&&!demo)return;
+  const now=stamp(), d=demo?{v:1,at:now-4,status:'running',layer:118,layers:286,remaining:78,nozzle:218,bed:60,progress:42}:last?.data;
+  const ready=!!last||demo;
+  show('privacy',!demo&&(ready||!!saved));show('retry',!demo);
+  show('demoNote',demo);show('stamp',!demo);
+  text('exit',demo?'Voltar':saved?'Esquecer celular':'Desconectar');
+  const age=num(d?.at,4102444800)&&d.at?now-d.at:null;
+  text('age',age===null||age< -15?N:age<60?'há '+Math.max(age,0)+' s':age<3600?'há '+Math.floor(age/60)+' min':end(d.at*1000));
+  function blank(tag,title,detail,kind='wait'){
+    show('live',false);text('num','');text('status',title);badge(tag,kind);notice('message',detail);
+  }
+  if(state==='unsupported')return blank('Sem leitura','Navegador incompatível','Abra o link HTTPS em uma versão recente do Chrome ou Safari.');
+  if(state==='network'||state==='connecting'&&now-since>20)return blank('Reconectando','Conexão interrompida','Verifique sua internet. O celular tenta novamente sozinho.');
+  if(state==='invalid')return blank('Segurança','Leitura recusada','A mensagem não passou na verificação. Aguardando outra leitura.');
+  if(!ready){
+    if(now-since>32)return blank('Sem atualização','Sem resposta do Pi','No BAT 75, clique em Verificar. Confira a chave e deixe o horário automático no celular. A página continua tentando.');
+    return blank('Conectando','Aguardando o Pi','A primeira leitura costuma chegar em até 30 segundos.','');
+  }
+  if(!demo && (now-last.ts>40||last.ts-now>20))return blank('Sem atualização','Envio interrompido','O Raspberry parou de enviar leituras recentes. Confira a internet e o BAT 75.');
+  if(!demo && state!=='linked')return blank('Conectando','Retomando a leitura','Aguardando uma nova mensagem do Raspberry.','');
+  if(!d||d.v!==1)return blank('Pi conectado','Sem dados da A1 mini','O celular está conectado. Confira a leitura da impressora no BAT 74.');
+  if(d.status==='offline'){
+    const msg={auth:'Confira o código de acesso da impressora no BAT 74.',certificate:'Confira o endereço e a identidade da impressora no BAT 74.',subscribe:'O acesso local foi recusado. Abra o BAT 74.',connecting:'O Pi está conectando à A1 mini.',nodata:'O Pi ainda não recebeu o relatório da impressora.'};
+    return blank('Pi conectado','A1 mini sem sinal',Object.prototype.hasOwnProperty.call(msg,d.reason)?msg[d.reason]:'Confira a impressora e a rede de casa. No BAT 74, use Puxar impressão atual.');
+  }
+  if(age===null||age< -15||age>=90)return blank('Leitura antiga','Dados desatualizados','A conexão com o Raspberry está ativa. Confira a A1 mini no BAT 74.');
+  if(!Object.prototype.hasOwnProperty.call(words,d.status))return blank('Pi conectado','Estado desconhecido','Aguardando uma atualização válida.');
+  if(demo)badge('Demonstração','demo');
+  else if(d.status==='unknown')badge('Parcial','wait');
+  else badge('Ao vivo','good');
+  show('live',true);text('status',words[d.status]);
+  const job=d.status!=='idle', pct=job&&valid(d.progress,100)?d.progress:null;
+  show('track',pct!==null);show('layerline',job);
+  text('num',pct!==null?pct.toLocaleString('pt-BR')+'%':'');
+  $('fill').style.width=(pct??0)+'%';
+  if(pct!==null)$('track').setAttribute('aria-valuenow',String(pct));
+  else $('track').removeAttribute('aria-valuenow');
+  text('layer',job&&num(d.layer,1e6)?d.layer+(num(d.layers,1e6)&&d.layers>=Math.max(1,d.layer)?' de '+d.layers:''):N);
+  const m=['running','preparing','paused'].includes(d.status)&&num(d.remaining,60000)?d.remaining:null;
+  text('remaining',m===null?N:duration(m));
+  text('finish',m>0&&d.status!=='paused'?end(1000*(d.at+60*m)):N);
+  text('nozzle',temp(d.nozzle,400));text('bed',temp(d.bed,160));
+  notice('message',d.status==='unknown'?'Aguardando o relatório completo da impressora.':d.status==='failed'?'Confira a tela da impressora.':d.status==='paused'?'A previsão volta quando a impressão continuar.':d.status==='idle'?'Aguardando a próxima impressão.':'');
+}
+function connect(p){
+  generation++;stop();stop=()=>{};
+  demo=!p;pair=p;last=null;since=stamp();state='connecting';
+  $('remember').checked=!!saved&&saved.topic===pair?.topic;
+  $('secret').value='';notice('note','');notice('alert','');show('pair',false);show('dash',true);
+  paint();
+  if(pair)stop=feed.start(pair,s=>{state=s;paint();},env=>{last=env;state='linked';paint();});
+}
+function reset(){
+  generation++;stop();stop=()=>{};demo=false;pair=last=null;
+  $('secret').value='';reveal(false);show('pair',true);show('dash',false);badge('Sem vínculo');
+}
+async function use(input){
+  if(working)return;
+  const code=feed.normalize(input);
+  if(!code)return notice('alert','Use a chave de 26 caracteres do BAT 75, sem a senha do Raspberry ou da impressora.');
+  working=true;
+  try{
+    const p=await feed.derive(code);
+    if(saved&&p.topic!==saved.topic){
+      if(!await ask('Trocar de conexão?','O vínculo salvo neste navegador será removido.','Trocar'))return;
+      await local('forget');saved=null;
+    }
+    connect(p);
+  }catch(_){notice('alert','Não consegui abrir a chave. Tente o link HTTPS em um navegador atualizado.');}
+  finally{working=false;}
+}
+function reveal(yes){
+  $('secret').type=yes?'text':'password';$('reveal').setAttribute('aria-label',yes?'Ocultar chave':'Mostrar chave');$('reveal').setAttribute('aria-pressed',String(yes));
+}
+on('reveal',()=>reveal($('secret').type==='password'));
+$('signin').addEventListener('submit',e=>{e.preventDefault();use($('secret').value);});
+on('demo',()=>{if(!working)connect(null);});
+on('retry',()=>{if(pair&&!working)connect(pair);});
+on('exit',async()=>{
+  if(working)return;
+  if(saved&&!demo){
+    if(!await ask('Esquecer celular?','Para voltar a acompanhar, leia o QR do BAT 75 novamente. O Raspberry continuará enviando as leituras.','Esquecer'))return;
+    try{await local('forget');saved=null;}catch(_){notice('note','Não consegui remover o vínculo. Limpe os dados deste site no navegador.');return;}
+  }
+  reset();if(saved)connect(saved);
+});
+$('remember').addEventListener('change',async()=>{
+  if(!pair||working)return;
+  working=true;
+  const yes=$('remember').checked;
+  try{
+    if(yes&&!await ask('Lembrar neste navegador?','Use apenas no seu aparelho. Quem abrir esta página neste perfil poderá acompanhar a A1 mini. Outros sites do mesmo domínio também compartilham o armazenamento.','Lembrar'))return;
+    await local(yes?'save':'forget',pair);
+    saved=yes?pair:null;
+    notice('note',yes?'Vínculo salvo neste navegador.':'Vínculo removido. Esta aba continua conectada.');
+  }catch(_){notice('note','Não consegui alterar o vínculo salvo. Verifique as opções de privacidade do navegador.');}
+  finally{$('remember').checked=!!saved;working=false;paint();}
+});
+const take=()=>{
+   let fragment=location.hash;
+   if(fragment)try{history.replaceState(null,'',location.pathname);}catch(_){location.hash='';}
+   if(!fragment.startsWith('#k='))return '';
+   return fragment.slice(3);
+};
+async function init(){
+  const key=take(), seq=generation;
+  if(window.top!==window.self){$('signin').remove();$('demo').remove();notice('alert','Abra a página diretamente no navegador.');return;}
+  let existing;
+  try{existing=await local('get');}catch(_){}
+  if(generation!==seq||working)return;
+  if(existing?.key&&existing?.topic)saved=existing;
+  if(saved)connect(saved);
+  if(key)await use(key);
+  window.addEventListener('hashchange',()=>{const k=take();if(k)use(k);});
+}
+setInterval(paint,1000);
+init();
+})();
+</script>
+</body>
+</html>
